@@ -28,13 +28,14 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from nanostory.model import GPT, GPTConfig
+from nanostory.model import ARCHS, GPT, GPTConfig
 from nanostory.tokenizer import DATA_DIR, EOT, load_tokenizer
 
 
 @dataclass
 class TrainConfig:
     run: str = "baseline"       # name of this experiment
+    arch: str = "baseline"      # model architecture, one of ARCHS in model.py
     seed: int = 1337
 
     # Batch: each step sees batch_size * grad_accum sequences of block_size
@@ -207,7 +208,9 @@ def main():
     tokenizer = load_tokenizer()
     eot_id = tokenizer.token_to_id(EOT)
 
-    model_cfg = GPTConfig(vocab_size=tokenizer.get_vocab_size())
+    if cfg.arch not in ARCHS:
+        raise SystemExit(f"unknown --arch {cfg.arch}; choose from {list(ARCHS)}")
+    model_cfg = GPTConfig(vocab_size=tokenizer.get_vocab_size(), **ARCHS[cfg.arch])
     T = model_cfg.block_size
     tokens_per_step = cfg.batch_size * cfg.grad_accum * T
 
@@ -259,7 +262,7 @@ def main():
     if run_info["git"]["uncommitted_changes"]:
         print("WARNING: uncommitted changes. Commit first so this run can be reproduced.\n")
 
-    print(f"run: {cfg.run}")
+    print(f"run: {cfg.run} | arch: {cfg.arch} {ARCHS[cfg.arch]}")
     print(f"model parameters: {model.num_params():,}")
     print(f"train tokens: {len(train_data):,} | tokens per step: {tokens_per_step:,}")
     print(f"total: {cfg.max_steps:,} steps = {cfg.max_steps * tokens_per_step / 1e6:,.0f}M tokens "
