@@ -39,6 +39,7 @@ All numbers are measured on a held-out test set of 2.79M tokens that was never u
 - [Data and tokenizer](#data-and-tokenizer)
 - [Training setup](#training-setup)
 - [Evaluation method](#evaluation-method)
+- [Pretrained model](#pretrained-model)
 - [Reproducing the results](#reproducing-the-results)
 - [Repository layout](#repository-layout)
 - [Limitations and future work](#limitations-and-future-work)
@@ -199,6 +200,47 @@ Each training step reads 128 windows from random positions in the training data.
 
 The checkpoint with the lowest validation loss is saved for each run. In every run here that was the last step.
 
+## Pretrained model
+
+The trained models are attached to the [latest release](../../releases/latest), so you can generate stories without training anything.
+
+| File | What it is | Size |
+|---|---|---|
+| `final_modern_3ep.pt` | final model (modern architecture, test loss 1.2244) | ~40 MB |
+| `final_baseline_3ep.pt` | baseline architecture for comparison (test loss 1.2467) | ~40 MB |
+| `tokenizer.json` | the BPE tokenizer both models use (required) | <1 MB |
+
+Put the files here, relative to the repository root:
+
+```
+nanostory-10m/
+├── checkpoints/
+│   ├── final_modern_3ep.pt
+│   └── final_baseline_3ep.pt   (optional)
+└── data/
+    └── tokenizer.json
+```
+
+Or download them straight into place:
+
+```bash
+git clone <repo-url> nanostory-10m
+cd nanostory-10m
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt     # install PyTorch first, see below
+
+RELEASE=https://github.com/<your-username>/nanostory-10m/releases/latest/download
+mkdir -p checkpoints data
+curl -L -o checkpoints/final_modern_3ep.pt   $RELEASE/final_modern_3ep.pt
+curl -L -o checkpoints/final_baseline_3ep.pt $RELEASE/final_baseline_3ep.pt   # optional
+curl -L -o data/tokenizer.json               $RELEASE/tokenizer.json
+
+python sample.py                                  # chat with the final model
+python sample.py --run final_baseline_3ep         # or the baseline
+```
+
+A GPU is not required for sampling; on a CPU it takes a few seconds per story.
+
 ## Reproducing the results
 
 **Requirements:** Linux and an NVIDIA GPU with ~5 GB of memory. RTX 50-series (Blackwell) cards need a PyTorch build for CUDA 12.8 or newer.
@@ -266,7 +308,7 @@ results/            test-set results (test_results.csv)
 figures/            loss curves used in this README
 ```
 
-Downloaded data and model checkpoints are not stored in the repository.
+Downloaded data and model checkpoints are not stored in the repository; the trained models are attached to the [releases](../../releases) instead.
 
 ## Limitations and future work
 
