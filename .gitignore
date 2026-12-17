@@ -7,3 +7,4 @@ checkpoints/
 *.bin
 .ipynb_checkpoints/
 .DS_Store
+checkout_data.py
