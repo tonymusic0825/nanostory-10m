@@ -41,7 +41,7 @@ python-dateutil==4.0.0
 pyyaml==6.0.5
 setuptools==78.1.0
 sympy==1.14.0
-tokenizers==1.0.0
+tokenizers==0.23.3
 torch==2.11.0+cu128
 tqdm==4.70.2
 triton==3.6.0
