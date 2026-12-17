@@ -1,0 +1,4 @@
+run,group,params,step,val_loss,test_loss,test_ppl,test_bpc
+baseline_s1,baseline,10222272,15000,1.3269,1.3271,3.77,0.484
+baseline_s2,baseline,10222272,15000,1.3236,1.324,3.758,0.4829
+baseline_s3,baseline,10222272,15000,1.3242,1.3248,3.761,0.4832
