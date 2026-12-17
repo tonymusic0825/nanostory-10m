@@ -1,0 +1,9 @@
+{
+  "finished": "2026-12-17T19:43:21",
+  "best_val_loss": 1.2476836109161378,
+  "best_step": 50000,
+  "final_val_loss": 1.2476836109161378,
+  "total_minutes": 60.699576675891876,
+  "avg_tokens_per_s": 451057.31879390747,
+  "peak_gpu_memory_gb": 4.09469696
+}
