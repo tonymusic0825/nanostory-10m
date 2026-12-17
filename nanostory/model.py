@@ -82,7 +82,7 @@ class Block(nn.Module):
         x = x + self.mlp(self.ln2(x))
         return x
 
-class NanoStory(nn.Module):
+class GPT(nn.Module):
     """NanoStory Full Model"""
     def __init__(self, cfg: GPTConfig):
         super().__init__()
@@ -158,10 +158,10 @@ class NanoStory(nn.Module):
         return idx
 
 if __name__ == "__main__":
-    
+
     # TEST
     cfg = GPTConfig()
-    model = NanoStory(cfg)
+    model = GPT(cfg)
     print(f"parameters: {model.num_params():,}")
  
     idx = torch.randint(0, cfg.vocab_size, (2, cfg.block_size))
