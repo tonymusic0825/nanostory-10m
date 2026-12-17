@@ -1,0 +1,52 @@
+{
+  "run": "modern_s1",
+  "started": "2026-12-17T19:46:37",
+  "train_cfg": {
+    "run": "modern_s1",
+    "arch": "modern",
+    "seed": 1,
+    "batch_size": 128,
+    "grad_accum": 1,
+    "max_steps": 15000,
+    "lr": 0.001,
+    "min_lr": 0.0001,
+    "warmup_steps": 500,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "eval_interval": 250,
+    "eval_batches": 50,
+    "log_interval": 50,
+    "sample_tokens": 120,
+    "device": "cuda",
+    "compile": true
+  },
+  "model_cfg": {
+    "vocab_size": 4096,
+    "block_size": 256,
+    "n_layer": 9,
+    "n_head": 6,
+    "n_embd": 288,
+    "dropout": 0.0,
+    "norm": "rmsnorm",
+    "pos": "rope",
+    "mlp": "swiglu",
+    "rope_base": 10000.0
+  },
+  "num_params": 10143072,
+  "tokens_per_step": 32768,
+  "data_tokens": {
+    "train": 552454778,
+    "val": 2788876,
+    "test": 2788697
+  },
+  "git": {
+    "commit": "c05cde620d37cd9c906257f812bf48aaf1220338",
+    "uncommitted_changes": true
+  },
+  "env": {
+    "python": "3.12.16",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5070"
+  }
+}
